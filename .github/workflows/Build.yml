@@ -14,12 +14,12 @@ jobs:
       - name: Add safe.directory Update libnx
         run: |
           git config --global --add safe.directory "*"
-          # git clone --recurse-submodules https://github.com/switchbrew/libnx.git
-          # cd libnx
-          # make -j$(nproc) install
+          git clone --recurse-submodules https://github.com/switchbrew/libnx.git
+          cd libnx
+          make -j$(nproc) install
 
       - name: Checkout latest code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           clean: true
           fetch-depth: 0
@@ -39,12 +39,10 @@ jobs:
 
       - name: Build
         run: |
-          sudo dkp-pacman -S --noconfirm switch-freetype
-          export PKG_CONFIG_PATH=/opt/devkitpro/portlibs/switch/lib/pkgconfig
           make -j$(nproc)
 
       - name: Upload release asset
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.TAG_NAME }}
           name: ${{ env.RELEASE_NAME }}
